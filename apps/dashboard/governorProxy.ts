@@ -7,7 +7,8 @@ const originalFetch = window.fetch.bind(window);
 
 window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
   if (typeof input === "string" && input.startsWith(PUBLIC_GOVERNOR)) {
-    return originalFetch("/api/governor" + input.slice(PUBLIC_GOVERNOR.length), init);
+    const path = input.slice(PUBLIC_GOVERNOR.length);
+    return originalFetch("/api/governor?path=" + encodeURIComponent(path), init);
   }
   return originalFetch(input as RequestInfo, init);
 }) as typeof window.fetch;

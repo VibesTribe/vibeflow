@@ -2,14 +2,16 @@
 //
 // The dashboard is a public static site, so it must never hold the API token.
 // This function keeps GOVERNOR_API_TOKEN server-side and forwards the request.
-// Deployed at /api/governor/* -> https://webhooks.vibestribe.rocks/*
+// Called as /api/governor?path=/api/todos -> https://webhooks.vibestribe.rocks/api/todos
 export default async function handler(req, res) {
   const base = new URL(
     (process.env.GOVERNOR_API_URL || "https://webhooks.vibestribe.rocks").replace(/\/+$/, "") + "/"
   );
   const token = process.env.GOVERNOR_API_TOKEN || "";
 
-  let rel = (req.url || "/").replace(/^\/api\/governor/, "") || "/";
+  let rel = req.query.path;
+  if (Array.isArray(rel)) rel = rel.join("/");
+  rel = rel || "/";
   if (!rel.startsWith("/") || rel.startsWith("//")) {
     res.status(400).json({ error: "bad path" });
     return;
