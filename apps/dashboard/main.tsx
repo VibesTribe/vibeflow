@@ -1,3 +1,4 @@
+import "./governorProxy";
 import "./tokens.css";
 // Modular CSS: one file per component, one @media block per file
 import "./styles/base.css";
