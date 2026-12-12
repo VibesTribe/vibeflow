@@ -3,6 +3,7 @@
 // The dashboard is a public static site, so it must never hold the API token.
 // This function keeps GOVERNOR_API_TOKEN server-side and forwards the request.
 // Called as /api/governor?path=/api/todos -> https://webhooks.vibestribe.rocks/api/todos
+// The bearer token comes from GOVERNOR_API_TOKEN (server-side, never shipped to the browser).
 export default async function handler(req, res) {
   const base = new URL(
     (process.env.GOVERNOR_API_URL || "https://webhooks.vibestribe.rocks").replace(/\/+$/, "") + "/"
